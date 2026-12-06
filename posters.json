@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base_url": "https://raw.githubusercontent.com/Search-Bot-Lexi-anime/Posters/main/posters/",
+  "base_url": "https://cdn.jsdelivr.net/gh/Search-Bot-Lexi-anime/Posters@main/posters/",
   "posters": {
     "365-days-to-the-wedding": "365_Days_to_the_Wedding_Poster.jpg",
     "a-condition-called-love": "A_Condition_Called_Love_Poster.jpg",
