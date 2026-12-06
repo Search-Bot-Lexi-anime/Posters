@@ -89,6 +89,7 @@ def main() -> None:
 
     pinned_sha = pin_match.group(1)
     try:
+        subprocess.run(["git", "fetch", "--no-tags", "--depth=1", "origin", pinned_sha], cwd=ROOT, check=True, capture_output=True)
         subprocess.run(["git", "cat-file", "-e", f"{pinned_sha}^{{commit}}"], cwd=ROOT, check=True, capture_output=True)
         pinned_paths = subprocess.run(
             ["git", "ls-tree", "-r", "--name-only", pinned_sha, "--", "posters"],
