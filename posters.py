@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 from pathlib import PurePosixPath
 
-POSTER_BASE_URL = "https://cdn.jsdelivr.net/gh/Search-Bot-Lexi-anime/Posters@ce9a7ee5c624d5e46fddf17dc77206a11c97d343/posters"
+POSTER_BASE_URL = "https://cdn.jsdelivr.net/gh/Search-Bot-Lexi-anime/Posters@64e78bf5aa6d2f8ed01c53d4f7b80ce8faaa60ba/posters"
 
 POSTERS = {
     "365-days-to-the-wedding": "365_Days_to_the_Wedding_Poster.jpg",
