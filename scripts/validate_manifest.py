@@ -82,7 +82,7 @@ def main() -> None:
             for target in node.targets:
                 if isinstance(target, ast.Name) and target.id in {"POSTER_BASE_URL", "POSTERS"}:
                     assignments[target.id] = ast.literal_eval(node.value)
-    if assignments.get("POSTER_BASE_URL") != base_url:
+    if str(assignments.get("POSTER_BASE_URL", "")).rstrip("/") != base_url.rstrip("/"):
         fail("posters.py POSTER_BASE_URL does not match posters.json base_url")
     if assignments.get("POSTERS") != mapping:
         fail("posters.py POSTERS mapping does not exactly match posters.json")
