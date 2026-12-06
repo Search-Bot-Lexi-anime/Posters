@@ -92,13 +92,13 @@ def main() -> None:
         subprocess.run(["git", "fetch", "--no-tags", "--depth=1", "origin", pinned_sha], cwd=ROOT, check=True, capture_output=True)
         subprocess.run(["git", "cat-file", "-e", f"{pinned_sha}^{{commit}}"], cwd=ROOT, check=True, capture_output=True)
         pinned_paths = subprocess.run(
-            ["git", "ls-tree", "-r", "--name-only", pinned_sha, "--", "posters"],
+            ["git", "ls-tree", "-r", "--name-only", pinned_sha],
             cwd=ROOT, check=True, capture_output=True, text=True,
         ).stdout.splitlines()
     except (subprocess.CalledProcessError, FileNotFoundError):
         fail(f"Pinned asset commit {pinned_sha} is not available in Git history; keep full history in CI")
 
-    pinned_names = {Path(path).name for path in pinned_paths if Path(path).suffix.lower() in IMAGE_SUFFIXES}
+    pinned_names = {Path(path).name for path in pinned_paths if path.startswith("posters/") and Path(path).suffix.lower() in IMAGE_SUFFIXES}
     if pinned_names != expected_names:
         fail("The immutable CDN commit does not contain exactly the poster files listed in posters.json")
 
