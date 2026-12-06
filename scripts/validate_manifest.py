@@ -100,7 +100,9 @@ def main() -> None:
 
     pinned_names = {Path(path).name for path in pinned_paths if path.startswith("posters/") and Path(path).suffix.lower() in IMAGE_SUFFIXES}
     if pinned_names != expected_names:
-        fail("The immutable CDN commit does not contain exactly the poster files listed in posters.json")
+        missing_pinned = sorted(expected_names - pinned_names)
+        extra_pinned = sorted(pinned_names - expected_names)
+        fail(f"Immutable CDN snapshot mismatch: found {len(pinned_names)} poster files, expected {len(expected_names)}; missing={missing_pinned[:5]}; extra={extra_pinned[:5]}; sample_paths={pinned_paths[:5]}")
 
     total_bytes = sum(p.stat().st_size for p in assets)
     print(f"Poster validation passed: {len(mapping)} mapped images, {total_bytes / 1024 / 1024:.1f} MiB")
